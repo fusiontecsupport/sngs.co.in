@@ -1,0 +1,159 @@
+{% extends 'sngs_app/site_base.html' %}
+{% load media_urls %}
+{% load static %}
+
+{% block title %}Sree Narayana Guru Samidhi{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Sree Narayana Guru Samidhi</h1>
+                <p class="hero-description">
+                    Dedicated to the teachings and philosophy of Sree Narayana Guru, 
+                    promoting spiritual enlightenment and social harmony.
+                </p>
+                <div class="hero-buttons">
+                    <a href="{% url 'about' %}" class="btn btn-primary">Learn More</a>
+                    <a href="{% url 'membership' %}" class="btn btn-blue">Join Us</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="{% static 'images/Hero-Section.jpg' %}" alt="Sree Narayana Guru" class="hero-img" />
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (preview) -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Welcome</h2>
+                <p class="section-subtitle">Sree Narayana Guru Samidhi</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        Welcome to <strong>Sree Narayana Guru Samidhi</strong>, a spiritual and social organization inspired by the timeless teachings of <strong>Jagadguru Sree Narayana Guru</strong>, one of the greatest social reformers and spiritual leaders of modern India.
+                    </p>
+                    <p>
+                        Founded on the principles of <strong>equality, compassion, and unity</strong>, the Samidhi is dedicated to promoting the Guru’s vision of a just and harmonious society through cultural, educational, and service-oriented initiatives.
+                    </p>
+                    <p>
+                        Join us in building a better world—one rooted in knowledge, peace, and oneness.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="{% static 'images/om-image.jpg' %}" alt="Om symbol" class="about-om-img" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section (preview) -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Activities</h2>
+                <p class="section-subtitle">Community Programs and Events</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="card-icon">
+                        <i class="fas fa-pray"></i>
+                    </div>
+                    <h3>🌿 Spiritual Programs</h3>
+                    <p>Regular prayers, bhajans, and discourses.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>📚 Educational Support</h3>
+                    <p>Scholarships, school kit distributions, and free tuition.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="card-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>❤️ Charity & Welfare</h3>
+                    <p>Food distribution, medical camps, blood donation.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>💪 Women & Youth Empowerment</h3>
+                    <p>Workshops, training, and leadership programs.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="card-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>🌱 Environmental Initiatives</h3>
+                    <p>Tree planting, clean-up drives, awareness campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Celebrations Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Events & Celebrations</h2>
+                <p class="section-subtitle">We host several spiritual, cultural, and social events throughout the year</p>
+            </div>
+
+            <div class="activities-grid">
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-praying-hands"></i></div>
+                    <h3>Monthly Guru Pooja</h3>
+                    <p>Held on Chadayam Day with devotion and community participation.</p>
+                </div>
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Guru Jayanthi</h3>
+                    <p>Annual celebrations honoring Sree Narayana Guru’s birth anniversary.</p>
+                </div>
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-om"></i></div>
+                    <h3>Gurudeva Punyathithi</h3>
+                    <p>Commemorating the Guru’s Mahasamadhi with prayers and service.</p>
+                </div>
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-route"></i></div>
+                    <h3>Pilgrimage Yatra</h3>
+                    <p>Spiritual journeys to sacred places associated with the Guru.</p>
+                </div>
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-theater-masks"></i></div>
+                    <h3>Annual Cultural Festival</h3>
+                    <p>Showcasing arts, music, and cultural programs for all age groups.</p>
+                </div>
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-microphone"></i></div>
+                    <h3>Bhajans & Satsang</h3>
+                    <p>Regular bhajans and satsangs to nurture devotion and unity.</p>
+                </div>
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3>Educational Seminars</h3>
+                    <p>Talks, seminars and mentoring for students and community members.</p>
+                </div>
+                <div class="activity-card" style="text-align:left;">
+                    <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Community Service Drives</h3>
+                    <p>Food drives, medical camps, and social outreach throughout the year.</p>
+                </div>
+            </div>
+
+            <div class="events-cta" style="margin-top:2rem;">
+                <p>Stay tuned to our Events Calendar for upcoming programs.</p>
+                <a class="cta-button" href="{% url 'events' %}"><i class="fas fa-calendar-alt"></i> Events Calendar</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

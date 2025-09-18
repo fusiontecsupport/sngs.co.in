@@ -1,0 +1,308 @@
+{% extends 'sngs_app/site_base.html' %}
+{% load media_urls %}
+
+{% block title %}Gallery - Sree Narayana Guru Samidhi{% endblock %}
+
+{% block content %}
+<section class="page-hero gallery-hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title"><i class="fas fa-images"></i> Gallery</h1>
+      <p class="hero-subtitle">Upcoming and recent gallery highlights</p>
+    </div>
+  </div>
+  </section>
+
+<section class="section">
+  <div class="container">
+
+    {# Present/Future (no pagination) #}
+    <div class="event-category" style="margin-bottom:2rem;">
+      <h3 class="category-title"><i class="fas fa-arrow-right"></i> Current & Upcoming</h3>
+      {% if present_future_items %}
+      <div class="events-grid cards-3">
+        {% for item in present_future_items %}
+        <div class="event-card" onclick="openGalleryEventModal('up-{{ forloop.counter0 }}')">
+          <div class="event-card-image">
+            {% if item.main_image %}
+              <img src="{{ item.main_image|media_url }}" alt="{{ item.heading }}">
+            {% else %}
+              <div class="image-placeholder"><i class="fas fa-image"></i></div>
+            {% endif %}
+          </div>
+          <div class="event-card-body">
+            <h3 class="event-title">{{ item.heading }}</h3>
+            {% if item.caption %}<p class="event-caption">{{ item.caption }}</p>{% endif %}
+            {% if item.category %}<p class="event-meta"><i class="fas fa-tag"></i> {{ item.category }}</p>{% endif %}
+            <p class="event-meta"><i class="fas fa-calendar-day"></i> {{ item.created_date|date:"l, F d, Y" }}</p>
+          </div>
+        </div>
+        <div id="gallery-event-content-up-{{ forloop.counter0 }}" style="display:none;">
+          <div class="event-modal-grid">
+            <div class="event-modal-main">
+              <h3 style="text-align:center;">{{ item.heading }}</h3>
+              {% if item.caption %}<p class="event-caption" style="text-align:center;">{{ item.caption }}</p>{% endif %}
+
+              <div class="carousel-wrapper">
+                <button class="carousel-btn prev" onclick="galleryCarouselPrev(event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-viewport">
+                  {% if item.main_image %}
+                    <img src="{{ item.main_image|media_url }}" alt="{{ item.heading }}" class="carousel-slide" />
+                  {% endif %}
+                  {% if item.additional_images_list %}
+                    {% for img in item.additional_images_list %}
+                      <img src="{{ img|media_url }}" alt="Additional image" class="carousel-slide" />
+                    {% endfor %}
+                  {% endif %}
+                </div>
+                <button class="carousel-btn next" onclick="galleryCarouselNext(event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+              </div>
+              <div class="carousel-dots" role="tablist"></div>
+              <div class="carousel-count" style="text-align:center;margin-top:.5rem;">
+                <span class="current">1</span> of <span class="total">1</span>
+              </div>
+
+              <div class="chip-row" style="margin-top:1rem;">
+                {% if item.category %}<span class="chip"><i class="fas fa-tag"></i> {{ item.category }}</span>{% endif %}
+              </div>
+              {% if item.description %}
+                <h4 class="subhead">Description</h4>
+                <p>{{ item.description }}</p>
+              {% endif %}
+            </div>
+            
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+        <p>No current or upcoming gallery items.</p>
+      {% endif %}
+    </div>
+    
+    {# Pagination controls for present/future items #}
+    {% if paginator and page_obj %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a class="page-btn prev" href="?page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+      {% else %}
+        <span class="page-btn prev disabled">&laquo; Previous</span>
+      {% endif %}
+
+      <span class="page-info">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+
+      {% if page_obj.has_next %}
+        <a class="page-btn next" href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>
+      {% else %}
+        <span class="page-btn next disabled">Next &raquo;</span>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {# Recent Past (limited to latest 2 by view) #}
+    {% if past_items %}
+    <div class="event-category">
+      <h3 class="category-title"><i class="fas fa-history"></i> Recent Past</h3>
+      <div class="events-grid cards-3">
+        {% for item in past_items %}
+        <div class="event-card" onclick="openGalleryEventModal('past-{{ forloop.counter0 }}')">
+          <div class="event-card-image">
+            {% if item.main_image %}
+              <img src="{{ item.main_image|media_url }}" alt="{{ item.heading }}">
+            {% else %}
+              <div class="image-placeholder"><i class="fas fa-image"></i></div>
+            {% endif %}
+          </div>
+          <div class="event-card-body">
+            <h3 class="event-title">{{ item.heading }}</h3>
+            {% if item.caption %}<p class="event-caption">{{ item.caption }}</p>{% endif %}
+            {% if item.category %}<p class="event-meta"><i class="fas fa-tag"></i> {{ item.category }}</p>{% endif %}
+            <p class="event-meta"><i class="fas fa-calendar-day"></i> {{ item.created_date|date:"l, F d, Y" }}</p>
+          </div>
+        </div>
+
+        <div id="gallery-event-content-past-{{ forloop.counter0 }}" style="display:none;">
+          <div class="event-modal-grid">
+            <div class="event-modal-main">
+              <h3 style="text-align:center;">{{ item.heading }}</h3>
+              {% if item.caption %}<p class="event-caption" style="text-align:center;">{{ item.caption }}</p>{% endif %}
+
+              <div class="carousel-wrapper">
+                <button class="carousel-btn prev" onclick="galleryCarouselPrev(event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-viewport">
+                  {% if item.main_image %}
+                    <img src="{{ item.main_image|media_url }}" alt="{{ item.heading }}" class="carousel-slide" />
+                  {% endif %}
+                  {% if item.additional_images_list %}
+                    {% for img in item.additional_images_list %}
+                      <img src="{{ img|media_url }}" alt="Additional image" class="carousel-slide" />
+                    {% endfor %}
+                  {% endif %}
+                </div>
+                <button class="carousel-btn next" onclick="galleryCarouselNext(event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+              </div>
+              <div class="carousel-dots" role="tablist"></div>
+              <div class="carousel-count" style="text-align:center;margin-top:.5rem;">
+                <span class="current">1</span> of <span class="total">1</span>
+              </div>
+
+              <div class="chip-row" style="margin-top:1rem;">
+                {% if item.category %}<span class="chip"><i class="fas fa-tag"></i> {{ item.category }}</span>{% endif %}
+              </div>
+              {% if item.description %}
+                <h4 class="subhead">Description</h4>
+                <p>{{ item.description }}</p>
+              {% endif %}
+            </div>
+            
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Fallback for older context if separate lists are not provided #}
+    {% if not present_future_items and not past_items and gallery_items %}
+      <div class="events-grid cards-3">
+        {% for item in gallery_items %}
+          <div class="event-card">
+            <div class="event-card-image">
+              {% if item.main_image %}
+                <img src="{{ item.main_image|media_url }}" alt="{{ item.heading }}">
+              {% else %}
+                <div class="image-placeholder"><i class="fas fa-image"></i></div>
+              {% endif %}
+            </div>
+            <div class="event-card-body">
+              <h3 class="event-title">{{ item.heading }}</h3>
+              {% if item.caption %}<p class="event-caption">{{ item.caption }}</p>{% endif %}
+              {% if item.category %}<p class="event-meta"><i class="fas fa-tag"></i> {{ item.category }}</p>{% endif %}
+              <p class="event-meta"><i class="fas fa-calendar-day"></i> {{ item.created_date|date:"l, F d, Y" }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<div class="event-modal" id="gallery-event-modal" onclick="galleryOverlayClose(event)">
+  <div class="event-modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeGalleryEventModal()">&times;</button>
+    <div id="gallery-event-modal-body"></div>
+  </div>
+</div>
+
+<style>
+  /* Fixed modal sizing */
+  #gallery-event-modal .event-modal-content { width: 900px; max-width: 92vw; height: 80vh; }
+  #gallery-event-modal #gallery-event-modal-body { height: 100%; overflow: auto; }
+  .carousel-wrapper { position: relative; display: block; }
+  /* Fixed viewport so alignment never shifts */
+  .carousel-viewport { width: min(800px, 82vw); height: 56vh; margin: 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; }
+  .carousel-slide { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.3); display: none; }
+  .carousel-btn { position: absolute; top: calc(50% - 18px); transform: translateY(-50%); background: rgba(0,0,0,.5); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; z-index: 2; }
+  .carousel-btn.prev { left: 8px; }
+  .carousel-btn.next { right: 8px; }
+  .carousel-btn:hover { background: rgba(0,0,0,.7); }
+  .carousel-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .75rem; }
+  .carousel-dots .dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; cursor: pointer; }
+  .carousel-dots .dot.active { background: #555; }
+  .carousel-count { color: #666; font-size: .9rem; }
+</style>
+
+<script>
+function openGalleryEventModal(key) {
+  const src = document.getElementById('gallery-event-content-' + key);
+  const modal = document.getElementById('gallery-event-modal');
+  const body = document.getElementById('gallery-event-modal-body');
+  if (src && modal && body) {
+    body.innerHTML = src.innerHTML;
+    modal.classList.add('open');
+    document.body.classList.add('modal-open');
+    initGalleryCarousel();
+  }
+}
+function closeGalleryEventModal() {
+  const modal = document.getElementById('gallery-event-modal');
+  if (modal) {
+    modal.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  }
+}
+function galleryOverlayClose(e) { closeGalleryEventModal(); }
+
+// Simple carousel for modal
+function initGalleryCarousel() {
+  const body = document.getElementById('gallery-event-modal-body');
+  const slides = body.querySelectorAll('.carousel-slide');
+  const dots = body.querySelector('.carousel-dots');
+  const currentSpan = body.querySelector('.carousel-count .current');
+  const totalSpan = body.querySelector('.carousel-count .total');
+  if (!slides || slides.length === 0) return;
+  body.dataset.carouselIndex = '0';
+  totalSpan && (totalSpan.textContent = slides.length);
+  // Build dots
+  if (dots) {
+    dots.innerHTML = '';
+    slides.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      d.setAttribute('role', 'tab');
+      d.onclick = () => galleryCarouselGo(i);
+      dots.appendChild(d);
+    });
+  }
+  function update() {
+    const idx = parseInt(body.dataset.carouselIndex || '0', 10);
+    slides.forEach((el, i) => {
+      el.style.display = (i === idx) ? 'block' : 'none';
+    });
+    if (dots) {
+      const dotEls = dots.querySelectorAll('.dot');
+      dotEls.forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+    }
+    currentSpan && (currentSpan.textContent = (idx + 1));
+  }
+  body.updateCarousel = update; // store for external calls
+  update();
+}
+
+function galleryCarouselGo(index) {
+  const body = document.getElementById('gallery-event-modal-body');
+  const slides = body.querySelectorAll('.carousel-slide');
+  if (!slides || slides.length === 0) return;
+  const max = slides.length;
+  let idx = Math.max(0, Math.min(index, max - 1));
+  body.dataset.carouselIndex = String(idx);
+  body.updateCarousel && body.updateCarousel();
+}
+
+function galleryCarouselNext(e) {
+  e && e.stopPropagation();
+  const body = document.getElementById('gallery-event-modal-body');
+  const slides = body.querySelectorAll('.carousel-slide');
+  const max = slides.length;
+  let idx = parseInt(body.dataset.carouselIndex || '0', 10);
+  idx = (idx + 1) % max;
+  body.dataset.carouselIndex = String(idx);
+  body.updateCarousel && body.updateCarousel();
+}
+
+function galleryCarouselPrev(e) {
+  e && e.stopPropagation();
+  const body = document.getElementById('gallery-event-modal-body');
+  const slides = body.querySelectorAll('.carousel-slide');
+  const max = slides.length;
+  let idx = parseInt(body.dataset.carouselIndex || '0', 10);
+  idx = (idx - 1 + max) % max;
+  body.dataset.carouselIndex = String(idx);
+  body.updateCarousel && body.updateCarousel();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'sngs_app/site_base.html' %}
+{% load static %}
+
+{% block title %}About Us - Sree Narayana Guru Samidhi{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="about-hero" style="padding-top:120px;">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title"><i class="fas fa-circle-info"></i> About Us</h1>
+                <p class="hero-subtitle">Propagating the values and legacy of Sree Narayana Guru</p>
+                <div class="hero-quote">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Whatever may be the religion, it is enough if it makes a better human being"</p>
+                    <span class="quote-author">- Sree Narayana Guru</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Introduction Section -->
+        <section class="about-intro">
+            <div class="container">
+                <div class="intro-grid">
+                    <div class="intro-content">
+                        <div class="section-badge">Our Story</div>
+                        <h2 class="section-title">Sree Narayana Guru Samidhi</h2>
+                        <p class="intro-text">
+                            Established in 2022 in Chennai, our Samidhi stands as a humble effort by devoted followers to propagate the values and legacy of <strong>Sree Narayana Guru</strong>. Over the years, we have grown into a vibrant hub for spiritual learning, social upliftment, and community service.
+                        </p>
+                        <p class="intro-text">
+                            We work across generations to promote education, equality, and moral values, irrespective of caste, religion, or economic background, staying true to Guru's vision of universal brotherhood.
+                        </p>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">2022</div>
+                                <div class="stat-label">Established</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Members</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Events Annually</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="intro-image">
+                        <div class="image-container">
+                            <img src="{% static 'images/SNGS.png' %}" alt="S.N.G.S Logo" class="about-logo" />
+                            <div class="image-decoration"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="philosophy-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-badge">Philosophy</div>
+                    <h2 class="section-title">The Teachings of Sree Narayana Guru</h2>
+                    <p class="section-description">
+                        A sage, philosopher, and revolutionary reformer who fought against caste discrimination and religious divisions
+                    </p>
+                </div>
+                
+                <div class="philosophy-grid">
+                    <div class="philosophy-card">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Social Equality</h3>
+                        <p>Breaking down barriers of caste and promoting equal treatment for all members of society.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="card-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Universal Brotherhood</h3>
+                        <p>Fostering unity and compassion among all people, regardless of their background.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Education for All</h3>
+                        <p>Ensuring access to knowledge and learning opportunities for every individual.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="card-icon">
+                            <i class="fas fa-om"></i>
+                        </div>
+                        <h3>Spiritual Enlightenment</h3>
+                        <p>Promoting spiritual growth without the burden of complex rituals and ceremonies.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="card-icon">
+                            <i class="fas fa-fist-raised"></i>
+                        </div>
+                        <h3>Empowerment</h3>
+                        <p>Uplifting the marginalized and giving voice to the voiceless in society.</p>
+                    </div>
+                    <div class="philosophy-card featured">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>One Caste, One Religion, One God</h3>
+                        <p>His famous declaration that continues to inspire millions around the world towards unity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}

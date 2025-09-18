@@ -1,0 +1,5 @@
+Django==5.2.6
+django-mssql-backend==2.8.1
+python-decouple==3.8
+# Use pyodbc with specific version that has pre-compiled wheels
+pyodbc==4.0.39

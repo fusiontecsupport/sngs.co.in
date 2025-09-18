@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sree Narayana Guru Samidhi{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20250909-1057">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/SNGS.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/SNGS.png' %}">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="{% url 'home' %}" class="logo-link" aria-label="S.N.G.S Home">
+                        <img src="{% static 'images/SNGS.png' %}" alt="S.N.G.S Logo" class="logo-img" />
+                    </a>
+                    <span class="logo-tagline">Educate-Empower-Employ</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="{% url 'home' %}" class="nav-link{% if request.path == '/' %} active{% endif %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'about' %}" class="nav-link{% if request.path|slice:':7' == '/about/' %} active{% endif %}">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'membership' %}" class="nav-link{% if request.path|slice:':12' == '/membership/' %} active{% endif %}">Membership</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link{% if request.path|slice:':8' == '/events/' or request.path|slice:':9' == '/gallery/' %} active{% endif %}">Our Activities <i class="fas fa-caret-down" style="margin-left:6px;"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'events' %}" class="dropdown-link{% if request.path|slice:':8' == '/events/' %} active{% endif %}">Events</a></li>
+                            <li><a href="{% url 'gallery' %}" class="dropdown-link{% if request.path|slice:':9' == '/gallery/' %} active{% endif %}">Gallery</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'contact' %}" class="nav-link{% if request.path|slice:':9' == '/contact/' %} active{% endif %}">Contact Us</a>
+                    </li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <p>Dedicated to spiritual growth, social harmony, and service—guided by Sree Narayana Guru.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'membership' %}">Membership</a></li>
+                        <li><a href="{% url 'events' %}">Events</a></li>
+                        <li><a href="{% url 'gallery' %}">Gallery</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p style="margin-bottom:0.25rem;"><i class="fas fa-building"></i> <strong>Regd Office:</strong></p>
+                    <p style="margin-bottom:0.75rem;">No-26, Kothari Nagar, First Street, Ramapuram, Chennai – 600 089</p>
+                    <p style="margin-bottom:0.25rem;"><i class="fas fa-map-marker-alt"></i> <strong>Admin Office:</strong></p>
+                    <p style="margin-bottom:0.75rem;">Narayana Gurukulam No -9, Pumping Station Road, Chintadripet, Chennai – 600 002</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+919884041150">+91 98840 41150</a></p>
+                    <p class="contact-inline"><i class="fas fa-envelope"></i> <a href="mailto:sreenarayanagurusamidhi@gmail.com">sreenarayanagurusamidhi@gmail.com</a></p>
+                    
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/sngschennai" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} Developed and Maintained by <a href="https://fusiontecsoftware.com/" target="_blank" rel="noopener" class="fusiontec-link">FusiontecSoftware</a>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

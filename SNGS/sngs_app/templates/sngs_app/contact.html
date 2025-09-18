@@ -1,0 +1,70 @@
+{% extends 'sngs_app/site_base.html' %}
+
+{% block title %}Contact Us - Sree Narayana Guru Samidhi{% endblock %}
+
+{% block content %}
+    <section class="page-hero contact-hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title"><i class="fas fa-headset"></i> Contact Us</h1>
+                <p class="hero-subtitle">Reach us by phone or email — we're happy to assist you</p>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="section bg-light">
+            <div class="container">
+                <!-- Full-width Organization Card -->
+                <div style="background: var(--white); border-radius: 15px; padding: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 1.5rem;">
+                    <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.5rem; margin-bottom:1.25rem;">
+                        <div class="card-icon" style="width:70px; height:70px; margin:0 auto;"><i class="fas fa-landmark"></i></div>
+                        <div style="font-weight:700; color: var(--dark-blue); font-size:1.1rem;">Sree Narayana Guru Samidhi</div>
+                    </div>
+                    <div class="contact-address-grid">
+                        <div class="contact-subcard" style="padding: 1rem;">
+                            <div style="font-weight:600; color: var(--dark-blue); margin-bottom:0.25rem;">Regd Office</div>
+                            <p style="margin:0; color: var(--text-dark);">No-26, Kothari Nagar, First Street,</p>
+                            <p style="margin:0; color: var(--text-dark);">Ramapuram, Chennai – 600 089</p>
+                        </div>
+                        <div class="contact-subcard" style="padding: 1rem;">
+                            <div style="font-weight:600; color: var(--dark-blue); margin-bottom:0.25rem;">Admin Office</div>
+                            <p style="margin:0; color: var(--text-dark);">Narayana Gurukulam No -9, Pumping Station Road,</p>
+                            <p style="margin:0; color: var(--text-dark);">Chintadripet, Chennai- 600 002</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two cards in a single row (col-6 each) -->
+                <div class="contact-cards-grid" style="margin-bottom: 1.5rem; grid-template-columns: 1fr 1fr;">
+                    <!-- Phone Card -->
+                    <div class="contact-card" style="padding: 1.5rem; text-align:center;">
+                        <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+                            <div class="card-icon" style="width:60px; height:60px; margin:0 auto;"><i class="fas fa-phone"></i></div>
+                            <div style="font-weight:600; color: var(--dark-blue);">Sree Narayana Guru Samidhi</div>
+                            <h3 style="margin:0; color: var(--dark-blue);">Phone</h3>
+                        </div>
+                        <a href="tel:+919884041150" style="display:inline-block; padding:0.6rem 1rem; border-radius: 30px; background: var(--bright-yellow); color: var(--text-dark); font-weight:600; text-decoration:none;">+91 98840 41150</a>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="contact-card" style="padding: 1.5rem; text-align:center;">
+                        <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+                            <div class="card-icon" style="width:60px; height:60px; margin:0 auto;"><i class="fas fa-envelope"></i></div>
+                            <div style="font-weight:600; color: var(--dark-blue);">Sree Narayana Guru Samidhi</div>
+                            <h3 style="margin:0; color: var(--dark-blue);">Email</h3>
+                        </div>
+                        <a href="mailto:sreenarayanagurusamidhi@gmail.com" style="display:inline-block; padding:0.6rem 1rem; border-radius: 30px; background: var(--bright-yellow); color: var(--text-dark); font-weight:600; text-decoration:none;">sreenarayanagurusamidhi@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- Quote Banner -->
+                <div style="margin-top:2rem; background:#FEF3C7; color:#78350F; border-left:6px solid #F59E0B; border-radius:10px; padding:1rem 1.25rem; display:flex; align-items:center; gap:0.75rem; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                    <i class="fas fa-quote-left" style="font-size:1.25rem;"></i>
+                    <p style="margin:0; font-style:italic; font-weight:600;">“Progress through education. Strength through organization.” – Sree Narayana Guru</p>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}

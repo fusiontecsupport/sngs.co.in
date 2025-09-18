@@ -1,0 +1,210 @@
+{% extends 'sngs_app/site_base.html' %}
+{% load media_urls %}
+
+{% block title %}Events - Sree Narayana Guru Samidhi{% endblock %}
+
+{% block content %}
+<section class="page-hero events-hero" style="padding-top:120px;">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title"><i class="fas fa-calendar-alt"></i> Events</h1>
+      <p class="hero-subtitle">Upcoming events and recent highlights</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    
+
+    {# Upcoming (paginated) #}
+    <div class="event-category" style="margin-bottom:2rem;">
+      <h3 class="category-title"><i class="fas fa-arrow-right"></i> Upcoming Events</h3>
+      {% if future_events %}
+      <div class="events-grid cards-3">
+        {% for event in future_events %}
+        <div class="event-card" onclick="openEventModal('up-{{ forloop.counter0 }}')">
+          <div class="event-card-image">
+            {% if event.main_image %}
+              <img src="{{ event.main_image|media_url }}" alt="{{ event.heading }}">
+            {% else %}
+              <div class="image-placeholder"><i class="fas fa-calendar"></i></div>
+            {% endif %}
+          </div>
+          <div class="event-card-body">
+            <h3 class="event-title">{{ event.heading }}</h3>
+            {% if event.caption %}<p class="event-caption">{{ event.caption }}</p>{% endif %}
+            <p class="event-meta"><i class="fas fa-clock"></i> {{ event.event_time|date:"l, F d, Y - g:i A" }}</p>
+            {% if event.event_location %}<p class="event-meta"><i class="fas fa-map-marker-alt"></i> {{ event.event_location }}</p>{% endif %}
+          </div>
+        </div>
+        <div id="event-content-up-{{ forloop.counter0 }}" style="display:none;">
+          <div class="event-modal-grid">
+            <div class="event-modal-main">
+              <h3>{{ event.heading }}</h3>
+              {% if event.main_image %}<img src="{{ event.main_image|media_url }}" alt="{{ event.heading }}" class="modal-image">{% endif %}
+
+              <div class="chip-row">
+                <span class="chip"><i class="fas fa-calendar-day"></i> {{ event.event_time|date:"D, d M Y" }}</span>
+                <span class="chip"><i class="fas fa-clock"></i> {{ event.event_time|date:"h:i a" }}</span>
+                {% if event.event_location %}<span class="chip info"><i class="fas fa-location-dot"></i> {{ event.event_location }}</span>{% endif %}
+              </div>
+
+              {% if event.caption %}
+              <div class="info-box"><i class="fas fa-circle-info"></i><span>{{ event.caption }}</span></div>
+              {% endif %}
+
+              {% if event.description %}
+                <h4 class="subhead">Event Description</h4>
+                <p>{{ event.description }}</p>
+              {% endif %}
+              {% if event.event_plan %}
+                <h4 class="subhead">Event Plan</h4>
+                <p>{{ event.event_plan }}</p>
+              {% endif %}
+
+              {% if event.additional_images_list %}
+                <div class="modal-gallery">
+                  {% for img in event.additional_images_list %}
+                    <img src="{{ img|media_url }}" alt="Additional image" />
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+            <aside class="event-modal-aside">
+              <div class="aside-card">
+                <h4>Event Details</h4>
+                <ul class="details-list">
+                  <li><i class="fas fa-calendar-day"></i><strong>Date:</strong><span>{{ event.event_time|date:"d/m/Y" }}</span></li>
+                  <li><i class="fas fa-clock"></i><strong>Time:</strong><span>{{ event.event_time|date:"h:i a" }}</span></li>
+                  {% if event.event_location %}<li><i class="fas fa-location-dot"></i><strong>Location:</strong><span>{{ event.event_location }}</span></li>{% endif %}
+                </ul>
+
+                
+              </div>
+            </aside>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {# Pagination controls #}
+      <div class="pagination">
+        {% if page_obj.has_previous %}
+          <a class="page-btn prev" href="?page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+        {% else %}
+          <span class="page-btn prev disabled">&laquo; Previous</span>
+        {% endif %}
+
+        <span class="page-info">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+          <a class="page-btn next" href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>
+        {% else %}
+          <span class="page-btn next disabled">Next &raquo;</span>
+        {% endif %}
+      </div>
+      {% else %}
+        <p>No upcoming events.</p>
+      {% endif %}
+    </div>
+
+    {# Recent Past (static latest 6) #}
+    {% if past_events %}
+    <div class="event-category">
+      <h3 class="category-title"><i class="fas fa-history"></i> Recent Past Events</h3>
+      <div class="events-grid cards-3">
+        {% for event in past_events %}
+        <div class="event-card" onclick="openEventModal('past-{{ forloop.counter0 }}')">
+          <div class="event-card-image">
+            {% if event.main_image %}
+              <img src="{{ event.main_image|media_url }}" alt="{{ event.heading }}">
+            {% else %}
+              <div class="image-placeholder"><i class="fas fa-calendar"></i></div>
+            {% endif %}
+          </div>
+          <div class="event-card-body">
+            <h3 class="event-title">{{ event.heading }}</h3>
+            {% if event.caption %}<p class="event-caption">{{ event.caption }}</p>{% endif %}
+            <p class="event-meta"><i class="fas fa-clock"></i> {{ event.event_time|date:"l, F d, Y - g:i A" }}</p>
+            {% if event.event_location %}<p class="event-meta"><i class="fas fa-map-marker-alt"></i> {{ event.event_location }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div id="event-content-past-{{ forloop.counter0 }}" style="display:none;">
+          <div class="event-modal-grid">
+            <div class="event-modal-main">
+              <h3>{{ event.heading }}</h3>
+              {% if event.main_image %}<img src="{{ event.main_image|media_url }}" alt="{{ event.heading }}" class="modal-image">{% endif %}
+              <div class="chip-row">
+                <span class="chip"><i class="fas fa-calendar-day"></i> {{ event.event_time|date:"D, d M Y" }}</span>
+                <span class="chip"><i class="fas fa-clock"></i> {{ event.event_time|date:"h:i a" }}</span>
+                {% if event.event_location %}<span class="chip info"><i class="fas fa-location-dot"></i> {{ event.event_location }}</span>{% endif %}
+              </div>
+              {% if event.caption %}
+              <div class="info-box"><i class="fas fa-circle-info"></i><span>{{ event.caption }}</span></div>
+              {% endif %}
+              {% if event.description %}
+                <h4 class="subhead">Event Description</h4>
+                <p>{{ event.description }}</p>
+              {% endif %}
+              {% if event.event_plan %}
+                <h4 class="subhead">Event Plan</h4>
+                <p>{{ event.event_plan }}</p>
+              {% endif %}
+              {% if event.additional_images_list %}
+                <div class="modal-gallery">
+                  {% for img in event.additional_images_list %}
+                    <img src="{{ img|media_url }}" alt="Additional image" />
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+            <aside class="event-modal-aside">
+              <div class="aside-card">
+                <h4>Event Details</h4>
+                <ul class="details-list">
+                  <li><i class="fas fa-calendar-day"></i><strong>Date:</strong><span>{{ event.event_time|date:"d/m/Y" }}</span></li>
+                  <li><i class="fas fa-clock"></i><strong>Time:</strong><span>{{ event.event_time|date:"h:i a" }}</span></li>
+                  {% if event.event_location %}<li><i class="fas fa-location-dot"></i><strong>Location:</strong><span>{{ event.event_location }}</span></li>{% endif %}
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="event-modal" id="event-modal" onclick="overlayClose(event)">
+  <div class="event-modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeGlobalModal()">&times;</button>
+    <div id="event-modal-body"></div>
+  </div>
+</div>
+
+<script>
+function openEventModal(key) {
+  const src = document.getElementById('event-content-' + key);
+  const modal = document.getElementById('event-modal');
+  const body = document.getElementById('event-modal-body');
+  if (src && modal && body) {
+    body.innerHTML = src.innerHTML;
+    modal.classList.add('open');
+    document.body.classList.add('modal-open');
+  }
+}
+function closeGlobalModal() {
+  const modal = document.getElementById('event-modal');
+  if (modal) {
+    modal.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  }
+}
+function overlayClose(e) { closeGlobalModal(); }
+</script>
+{% endblock %}
