@@ -158,3 +158,29 @@ def membership_view(request):
 def contact_view(request):
     """Contact Us page"""
     return render(request, 'sngs_app/contact.html')
+
+
+# Policy Views
+def terms_conditions_view(request):
+    """Terms and Conditions page"""
+    return render(request, 'sngs_app/terms_conditions.html')
+
+
+def privacy_policy_view(request):
+    """Privacy Policy page"""
+    return render(request, 'sngs_app/privacy_policy.html')
+
+
+def cancellation_refund_view(request):
+    """Cancellation and Refund Policy page"""
+    return render(request, 'sngs_app/cancellation_refund.html')
+
+
+def shipping_delivery_view(request):
+    """Shipping and Delivery Policy page"""
+    return render(request, 'sngs_app/shipping_delivery.html')
+
+
+def disclaimer_view(request):
+    """Disclaimer Policy page"""
+    return render(request, 'sngs_app/disclaimer.html')

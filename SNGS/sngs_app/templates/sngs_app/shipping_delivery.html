@@ -1,0 +1,153 @@
+{% extends 'sngs_app/site_base.html' %}
+
+{% block title %}Shipping and Delivery Policy - Sree Narayana Guru Samadhi{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h1 class="h3 mb-0"><i class="fas fa-shipping-fast"></i> Shipping and Delivery Policy</h1>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <p class="text-muted">Last updated: {{ "now"|date:"F d, Y" }}</p>
+                    </div>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">1. Items Available for Shipping</h2>
+                        <p>We offer shipping for the following items:</p>
+                        <ul>
+                            <li>Religious books and publications</li>
+                            <li>Spiritual CDs and DVDs</li>
+                            <li>Blessed items and prasadam</li>
+                            <li>Membership certificates and materials</li>
+                            <li>Event materials and souvenirs</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">2. Shipping Areas</h2>
+                        <p>We currently provide shipping services to:</p>
+                        <ul>
+                            <li><strong>Local Delivery:</strong> Within 10 km radius - Same day or next day delivery</li>
+                            <li><strong>State-wide:</strong> All areas within Kerala - 2-3 business days</li>
+                            <li><strong>National:</strong> All major cities in India - 3-7 business days</li>
+                            <li><strong>International:</strong> Selected countries - 7-15 business days</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">3. Shipping Charges</h2>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead class="table-info">
+                                    <tr>
+                                        <th>Delivery Type</th>
+                                        <th>Weight Limit</th>
+                                        <th>Charges</th>
+                                        <th>Delivery Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Local Delivery</td>
+                                        <td>Up to 2 kg</td>
+                                        <td>₹50</td>
+                                        <td>Same/Next day</td>
+                                    </tr>
+                                    <tr>
+                                        <td>State-wide</td>
+                                        <td>Up to 1 kg</td>
+                                        <td>₹100</td>
+                                        <td>2-3 days</td>
+                                    </tr>
+                                    <tr>
+                                        <td>National</td>
+                                        <td>Up to 1 kg</td>
+                                        <td>₹150</td>
+                                        <td>3-7 days</td>
+                                    </tr>
+                                    <tr>
+                                        <td>International</td>
+                                        <td>Up to 500g</td>
+                                        <td>₹500</td>
+                                        <td>7-15 days</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-muted"><small>Additional charges may apply for items exceeding weight limits.</small></p>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">4. Order Processing</h2>
+                        <p>Our order processing timeline:</p>
+                        <ul>
+                            <li><strong>Order Confirmation:</strong> Within 24 hours of receiving your request</li>
+                            <li><strong>Preparation Time:</strong> 1-2 business days for most items</li>
+                            <li><strong>Dispatch:</strong> Items are dispatched within 2-3 business days</li>
+                            <li><strong>Tracking:</strong> Tracking information provided once shipped</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">5. Special Handling</h2>
+                        <p>Certain items require special care:</p>
+                        <ul>
+                            <li><strong>Prasadam and Food Items:</strong> Expedited shipping to maintain freshness</li>
+                            <li><strong>Fragile Items:</strong> Extra packaging and insurance included</li>
+                            <li><strong>Religious Artifacts:</strong> Blessed and packed with special care</li>
+                            <li><strong>Books and Publications:</strong> Protected packaging to prevent damage</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">6. Delivery Attempts</h2>
+                        <p>Our delivery process:</p>
+                        <ul>
+                            <li>Up to 3 delivery attempts will be made</li>
+                            <li>SMS/Email notifications sent before each attempt</li>
+                            <li>Items held at local post office after failed attempts</li>
+                            <li>Return to sender after 15 days if unclaimed</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">7. Damaged or Lost Items</h2>
+                        <p>In case of shipping issues:</p>
+                        <ul>
+                            <li>Report damaged items within 48 hours of delivery</li>
+                            <li>Provide photos of damaged packaging and items</li>
+                            <li>Lost items will be replaced or refunded</li>
+                            <li>Insurance claims processed for high-value items</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-info">8. Contact for Shipping</h2>
+                        <p>To request shipping or track your order:</p>
+                        <ul>
+                            <li>Use our <a href="{% url 'contact' %}">contact form</a> with shipping request</li>
+                            <li>Call our office during business hours</li>
+                            <li>Provide complete delivery address and contact information</li>
+                            <li>Specify any special delivery instructions</li>
+                        </ul>
+                    </section>
+
+                    <div class="alert alert-warning mt-4">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Note:</strong> Shipping charges are subject to change based on postal service rates. International shipping may require additional customs documentation.
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-truck"></i>
+                        <strong>Track Your Order:</strong> Contact us through our <a href="{% url 'contact' %}" class="alert-link">Contact page</a> with your order reference number for tracking information.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

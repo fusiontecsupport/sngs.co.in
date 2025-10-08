@@ -57,117 +57,79 @@ window.addEventListener('load', () => {
 });
 
 // BULLETPROOF DROPDOWN SOLUTION
-console.log('🔧 Starting dropdown debug...');
-
-// Wait for DOM and then setup
 function initializeDropdown() {
-  console.log('🔍 Initializing dropdown...');
+  console.log('🔧 Starting dropdown initialization...');
   
-  // Multiple ways to find the dropdown trigger
-  let trigger = document.querySelector('.nav-item.dropdown .nav-link');
-  if (!trigger) {
-    // Try alternative selectors
-    trigger = document.querySelector('a[href="#"]:contains("Our Activities")');
-    if (!trigger) {
-      // Find by text content
-      const allLinks = document.querySelectorAll('.nav-link');
-      for (let link of allLinks) {
-        if (link.textContent.includes('Our Activities')) {
-          trigger = link;
-          break;
-        }
-      }
-    }
-  }
+  // Find all dropdown items
+  const dropdownItems = document.querySelectorAll('.nav-item.dropdown');
+  console.log('Found dropdown items:', dropdownItems.length);
   
-  const menu = document.querySelector('.nav-item.dropdown .dropdown-menu');
-  
-  console.log('🎯 Elements found:', {
-    trigger: !!trigger,
-    menu: !!menu,
-    triggerText: trigger ? trigger.textContent.trim() : 'not found'
-  });
-  
-  if (!trigger || !menu) {
-    console.error('❌ Dropdown elements not found!');
-    return;
-  }
-  
-  // Add visual indicator that JS is working
-  trigger.style.position = 'relative';
-  
-  let isToggling = false;
-  
-  trigger.addEventListener('click', function(e) {
-    console.log('🖱️ Click detected on dropdown trigger!');
+  dropdownItems.forEach((dropdownItem, index) => {
+    const trigger = dropdownItem.querySelector('.nav-link');
+    const menu = dropdownItem.querySelector('.dropdown-menu');
     
-    // Prevent rapid toggling
-    if (isToggling) {
-      console.log('⏳ Ignoring rapid click...');
+    if (!trigger || !menu) {
+      console.error(`Dropdown ${index + 1} missing elements`);
       return;
     }
     
-    isToggling = true;
+    console.log(`Setting up dropdown ${index + 1}:`, trigger.textContent.trim());
     
-    // Prevent default behavior
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-    
-    // Toggle dropdown
-    const isOpen = menu.classList.contains('show');
-    console.log('📊 Current state:', isOpen ? 'OPEN' : 'CLOSED');
-    
-    if (isOpen) {
-      menu.classList.remove('show');
-      trigger.setAttribute('aria-expanded', 'false');
-      console.log('✅ Dropdown CLOSED');
-    } else {
-      menu.classList.add('show');
-      trigger.setAttribute('aria-expanded', 'true');
-      console.log('✅ Dropdown OPENED');
-    }
-    
-    // Reset toggle flag after a short delay
-    setTimeout(() => {
-      isToggling = false;
-    }, 200);
-    
-    return false;
-  }, { passive: false });
-  
-  // Set ARIA attributes
-  trigger.setAttribute('aria-haspopup', 'true');
-  trigger.setAttribute('aria-expanded', 'false');
-  
-  // Close on outside click
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.nav-item.dropdown') && menu.classList.contains('show')) {
-      menu.classList.remove('show');
-      trigger.setAttribute('aria-expanded', 'false');
-      console.log('🚪 Dropdown closed by outside click');
-    }
-  });
-  
-  // Handle submenu clicks
-  const submenuLinks = menu.querySelectorAll('a');
-  submenuLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      menu.classList.remove('show');
-      trigger.setAttribute('aria-expanded', 'false');
-      console.log('📋 Dropdown closed by submenu selection');
+    trigger.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
       
-      // Close mobile menu
-      const hamburger = document.querySelector('.hamburger');
-      const navMenu = document.querySelector('.nav-menu');
-      if (hamburger && navMenu && navMenu.classList.contains('active')) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+      console.log('Dropdown clicked:', trigger.textContent.trim());
+      
+      // Close all other dropdowns first
+      dropdownItems.forEach(otherItem => {
+        if (otherItem !== dropdownItem) {
+          const otherMenu = otherItem.querySelector('.dropdown-menu');
+          if (otherMenu && otherMenu.classList.contains('show')) {
+            otherMenu.classList.remove('show');
+          }
+        }
+      });
+      
+      // Toggle current dropdown
+      const isOpen = menu.classList.contains('show');
+      if (isOpen) {
+        menu.classList.remove('show');
+        console.log('Closed dropdown');
+      } else {
+        menu.classList.add('show');
+        console.log('Opened dropdown');
       }
+    });
+    
+    // Handle submenu clicks
+    const submenuLinks = menu.querySelectorAll('a');
+    submenuLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        menu.classList.remove('show');
+        console.log('Closed dropdown via submenu click');
+        
+        // Close mobile menu if open
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        if (hamburger && navMenu && navMenu.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          navMenu.classList.remove('active');
+        }
+      });
     });
   });
   
-  console.log('🎉 Dropdown initialization COMPLETE!');
+  // Close dropdowns when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.dropdown')) {
+      document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+        menu.classList.remove('show');
+      });
+    }
+  });
+  
+  console.log('✅ Dropdown initialization complete');
 }
 
 // Multiple initialization attempts

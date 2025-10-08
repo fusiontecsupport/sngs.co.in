@@ -1,0 +1,129 @@
+{% extends 'sngs_app/site_base.html' %}
+
+{% block title %}Disclaimer Policy - Sree Narayana Guru Samadhi{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h1 class="h3 mb-0"><i class="fas fa-exclamation-circle"></i> Disclaimer Policy</h1>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <p class="text-muted">Last updated: {{ "now"|date:"F d, Y" }}</p>
+                    </div>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">1. General Disclaimer</h2>
+                        <p>The information on this website is provided on an "as is" basis. To the fullest extent permitted by law, Sree Narayana Guru Samadhi:</p>
+                        <ul>
+                            <li>Excludes all representations and warranties relating to this website and its contents</li>
+                            <li>Does not guarantee the accuracy, completeness, or timeliness of information</li>
+                            <li>Makes no warranties about the availability or functionality of the website</li>
+                            <li>Disclaims liability for any errors or omissions in the content</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">2. Spiritual and Religious Content</h2>
+                        <p>The spiritual teachings, religious practices, and philosophical content on this website:</p>
+                        <ul>
+                            <li>Are based on traditional Hindu philosophy and Sree Narayana Guru's teachings</li>
+                            <li>Are intended for educational and spiritual guidance purposes</li>
+                            <li>Should not replace professional medical, legal, or psychological advice</li>
+                            <li>May be interpreted differently by different individuals</li>
+                            <li>Are not intended to promote any particular religious belief over others</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">3. Event Information</h2>
+                        <p>Regarding events, programs, and activities listed on our website:</p>
+                        <ul>
+                            <li>Event details are subject to change without prior notice</li>
+                            <li>We are not liable for any inconvenience caused by event modifications</li>
+                            <li>Participation in events is at your own risk</li>
+                            <li>We recommend confirming event details before attending</li>
+                            <li>Weather or unforeseen circumstances may affect outdoor events</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">4. Health and Safety</h2>
+                        <p>Regarding health and safety matters:</p>
+                        <ul>
+                            <li>Any health-related information is for general guidance only</li>
+                            <li>Consult healthcare professionals for medical advice</li>
+                            <li>Participation in physical activities is at your own risk</li>
+                            <li>Inform us of any medical conditions that may affect participation</li>
+                            <li>We are not liable for injuries during events or activities</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">5. External Links</h2>
+                        <p>Our website may contain links to external websites:</p>
+                        <ul>
+                            <li>We do not control or endorse the content of external sites</li>
+                            <li>Links are provided for convenience and information only</li>
+                            <li>We are not responsible for the privacy practices of external sites</li>
+                            <li>Access to external sites is at your own risk</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">6. Donations and Financial Contributions</h2>
+                        <p>Regarding donations and financial matters:</p>
+                        <ul>
+                            <li>All donations are voluntary and non-refundable unless otherwise stated</li>
+                            <li>Donation receipts are provided for tax purposes where applicable</li>
+                            <li>We use donations for charitable and religious purposes</li>
+                            <li>Financial information is kept confidential</li>
+                            <li>We are not responsible for any tax implications of your donations</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">7. Photography and Media</h2>
+                        <p>Regarding photography and media at our events:</p>
+                        <ul>
+                            <li>Photos and videos may be taken during public events</li>
+                            <li>By attending events, you consent to being photographed</li>
+                            <li>Media may be used for promotional purposes</li>
+                            <li>Contact us if you prefer not to be included in media</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">8. Limitation of Liability</h2>
+                        <p>To the maximum extent permitted by law:</p>
+                        <ul>
+                            <li>We shall not be liable for any direct, indirect, or consequential damages</li>
+                            <li>Our liability is limited to the amount paid by you, if any</li>
+                            <li>We are not liable for any loss of data, profits, or business interruption</li>
+                            <li>This limitation applies even if we have been advised of the possibility of such damages</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-secondary">9. Changes to Disclaimer</h2>
+                        <p>We reserve the right to modify this disclaimer at any time. Changes will be effective immediately upon posting on this website. Your continued use of the website constitutes acceptance of any changes.</p>
+                    </section>
+
+                    <div class="alert alert-warning mt-4">
+                        <i class="fas fa-balance-scale"></i>
+                        <strong>Legal Notice:</strong> This disclaimer is governed by Indian law. Any disputes will be subject to the jurisdiction of courts in Kerala, India.
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-question-circle"></i>
+                        <strong>Questions?</strong> If you have any questions about this disclaimer, please contact us through our <a href="{% url 'contact' %}" class="alert-link">Contact page</a>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

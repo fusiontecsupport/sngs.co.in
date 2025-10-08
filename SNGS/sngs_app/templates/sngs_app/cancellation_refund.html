@@ -1,0 +1,100 @@
+{% extends 'sngs_app/site_base.html' %}
+
+{% block title %}Cancellation and Refund Policy - Sree Narayana Guru Samadhi{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h1 class="h3 mb-0"><i class="fas fa-undo-alt"></i> Cancellation and Refund Policy</h1>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <p class="text-muted">Last updated: {{ "now"|date:"F d, Y" }}</p>
+                    </div>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-warning">1. Event Registration Cancellations</h2>
+                        <p>If you have registered for any of our events and need to cancel your registration:</p>
+                        <ul>
+                            <li><strong>More than 7 days before the event:</strong> Full refund available</li>
+                            <li><strong>3-7 days before the event:</strong> 50% refund available</li>
+                            <li><strong>Less than 3 days before the event:</strong> No refund available</li>
+                        </ul>
+                        <p>Cancellation requests must be submitted through our contact form or by calling our office.</p>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-warning">2. Membership Cancellations</h2>
+                        <p>Membership fees and donations are generally non-refundable. However, in exceptional circumstances:</p>
+                        <ul>
+                            <li>Refunds may be considered on a case-by-case basis</li>
+                            <li>Medical emergencies or relocation may qualify for partial refunds</li>
+                            <li>All refund requests must be submitted within 30 days of payment</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-warning">3. Event Cancellation by Organization</h2>
+                        <p>If we need to cancel an event due to unforeseen circumstances:</p>
+                        <ul>
+                            <li>Full refund will be provided to all registered participants</li>
+                            <li>Refunds will be processed within 7-10 business days</li>
+                            <li>Alternative arrangements or rescheduling will be offered when possible</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-warning">4. Refund Process</h2>
+                        <p>To request a refund:</p>
+                        <ol>
+                            <li>Contact us through our <a href="{% url 'contact' %}">contact form</a> or phone</li>
+                            <li>Provide your registration details and reason for cancellation</li>
+                            <li>Include any supporting documentation if applicable</li>
+                            <li>Allow 7-10 business days for processing</li>
+                        </ol>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-warning">5. Payment Method for Refunds</h2>
+                        <p>Refunds will be processed using the same payment method used for the original transaction:</p>
+                        <ul>
+                            <li>Credit/Debit card refunds: 5-7 business days</li>
+                            <li>Bank transfer refunds: 3-5 business days</li>
+                            <li>Cash payments: Available for pickup or bank transfer</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-warning">6. Non-Refundable Items</h2>
+                        <p>The following are generally non-refundable:</p>
+                        <ul>
+                            <li>Donations and charitable contributions</li>
+                            <li>Processing fees and transaction charges</li>
+                            <li>Services already rendered</li>
+                            <li>Customized or personalized items</li>
+                        </ul>
+                    </section>
+
+                    <section class="mb-4">
+                        <h2 class="h4 text-warning">7. Force Majeure</h2>
+                        <p>In case of events beyond our control (natural disasters, government restrictions, etc.), we will work with participants to provide:</p>
+                        <ul>
+                            <li>Alternative dates or virtual participation options</li>
+                            <li>Credit towards future events</li>
+                            <li>Refunds when no alternatives are possible</li>
+                        </ul>
+                    </section>
+
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-phone"></i>
+                        <strong>Need Help?</strong> For any cancellation or refund queries, please contact us through our <a href="{% url 'contact' %}" class="alert-link">Contact page</a> or call our office during business hours.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
